@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/logowanie.css" />
+    <link rel="stylesheet" href="../css/general.css" />
+    <link rel="icon" href="../img/ico_cerber.svg" />
+
+    <script
+      src="https://kit.fontawesome.com/be6874fa6a.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Delegacje</title>
+  </head>
+
+  <body>
+    <section class="main">
+      <div class="login-div-parent2">
+        <div class="login-div">
+          <a href="delegacje.html" class="back-link"
+            ><i class="fa-solid fa-arrow-left" style="color: var(--main)"></i
+          ></a>
+          <h3 class="login-h3">Nowa delegacja</h3>
+          <div class="destination after">
+            <input type="text" class="login-input" id="destination" />
+          </div>
+          <div class="message after">
+            <input type="text" class="login-input" id="message" />
+          </div>
+          <div class="delegationType after">
+            <select id="delegationType" class="login-input">
+              <option value="0">Inwentaryzacja</option>
+              <option value="5">Przeprowadzka</option>
+              <option value="10">Otwarcie oddziału</option>
+              <option value="15">Wsparcie oddziału</option>
+            </select>
+          </div>
+          <div class="dateFrom after">
+            <input type="date" class="login-input" id="dateFrom" />
+          </div>
+          <div class="dateTo after">
+            <input type="date" class="login-input" id="dateTo" />
+          </div>
+          <div class="maxMembers after">
+            <input type="number" class="login-input" id="maxMembers" />
+          </div>
+          <div class="button-div">
+            <button class="login-button" id="addDelegation">Dodaj</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="../js/newdelegation.js"></script>
+  </body>
+</html>

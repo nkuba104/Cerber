@@ -1,0 +1,186 @@
+.main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fcfcfc;
+}
+/* #f3f0f0 */
+.login-h3 {
+  margin-bottom: 10px;
+  /* letter-spacing: 1px; */
+}
+.login-h3::after {
+  content: "";
+  width: 30%;
+  display: block;
+  background-color: var(--primary);
+  height: 2px;
+  margin: auto;
+  margin-top: 4px;
+}
+.login-div {
+  /* height: 340px; */
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -3px -3px 10px #96131d;
+  padding: 70px 50px;
+  border-radius: 10px;
+  color: var(--black);
+  background-color: #fcfcfc;
+  position: relative;
+}
+.login-input {
+  border: 2px solid var(--black);
+  height: 30px;
+  width: 200px;
+  transition: all 0.5s;
+}
+.login-input:focus {
+  width: 215px;
+}
+.login,
+.password,
+.email,
+.firstname,
+.lastname,
+.password2,
+.status,
+.login-div > * {
+  position: relative;
+}
+.after::after {
+  position: absolute;
+  display: inline-block;
+  color: black;
+  background-color: var(--primary);
+  padding: 5px 10px;
+  font-size: 12px;
+  top: -20px;
+  left: -20px;
+}
+.lastname::after {
+  content: "Nazwisko";
+}
+.email::after {
+  content: "Email";
+}
+.firstname::after {
+  content: "Imię";
+}
+.password::after {
+  content: "Hasło";
+}
+.password2::after {
+  content: "Powtórz hasło";
+}
+.destination::after {
+  content: "Miejsce delegacji";
+}
+.message::after {
+  content: "Opis";
+}
+.delegationType::after {
+  content: "Typ delegacji";
+}
+.dateFrom::after {
+  content: "Od";
+}
+.dateTo::after {
+  content: "Do";
+}
+.maxMembers::after {
+  content: "Ilość miejsc";
+}
+.status::after {
+  content: "Status";
+}
+.enterTime::after {
+  content: "Czas wejścia";
+}
+.exitTime::after {
+  content: "Czas wyjścia";
+}
+.firstName::after{
+  content: "Imię";
+}
+.lastName::after{
+  content: "Nazwisko";
+}
+.employeeNumber::after{
+  content: "Numer pracownika";
+}
+.employmentDate::after{
+  content: "Data zatrudnienia";
+}
+.dismissalDate::after{
+  content: "Data zwolnienia";
+}
+.login-button {
+  padding: 10px 25px;
+  border: 2px solid var(--black);
+  background-color: transparent;
+  transition: all 0.5s;
+}
+.login-button:hover {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+.button-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.login-link {
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 15px;
+}
+.back-link {
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 15px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+/* //////////////////////////DO DELEGACJI  */
+
+.info-box {
+  position: fixed;
+  width: 400px;
+  height: 300px;
+  background-color: white;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  border-radius: 10px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -3px -3px 10px #96131d;
+  transition: 0.5s;
+  -webkit-transition: opacity 0.3s ease-in-out;
+  -moz-transition: opacity 0.3s ease-in-out;
+  -o-transition: opacity 0.3s ease-in-out;
+  -ms-transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
+}
+.info-box-parent {
+  display: none;
+}
+.info-box-parent2 {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  display: none;
+}

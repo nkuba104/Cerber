@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<<<<<<< HEAD
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+=======
+ 
+    <meta charset="UTF-8" />
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+>>>>>>> 9f205bd6bbb0c7748013651c2618a6e8eeb6aa82
+    <title>Document</title>
+  </head>
+  <body>
+<<<<<<< HEAD
+    <ul>
+      <li><h2>IMIONA</h2></li>
+    </ul>
+=======
+
+>>>>>>> 9f205bd6bbb0c7748013651c2618a6e8eeb6aa82
+    <script>
+      const API_URL = "http://145.239.93.176/";
+      const raw = JSON.stringify({
+        Username: "RcpPzApi",
+        Password: "00a4121438e89af5af1f15bde3294329",
+      });
+      let myData;
+
+      async function getToken() {
+        try {
+          const requestOptions = {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: raw,
+            redirect: "follow",
+          };
+          const response = await fetch(
+            API_URL + "Auth/createToken",
+            requestOptions
+          );
+          myData = await response.json();
+          return myData;
+        } catch (error) {
+          console.log(error);
+        }
+      }
+
+      async function addEmployee(token) {
+        try {
+          const employee = JSON.stringify({
+            Id: "c4a99be1-ef38-4239-9b26-f0d67266a615",
+            EmployeeNumber: "numer1",
+            FirstName: "Jakubv",
+            LastName: "Testv",
+            Agency: 1,
+            Status: 1,
+            Branch: 1,
+            EmploymentDate: "2023-04-17",
+            DismissalDate: "2023-05-12",
+            Card: "0",
+            EmployeeRegisterType: 1,
+            SelfRegister: true,
+            Confirmed: true,
+          });
+
+          const addEmployeeRequestOptions = {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token,
+            },
+            body: employee,
+            redirect: "follow",
+          };
+          const addEmployeeResponse = await fetch(
+            API_URL + "api/employee/browse",
+            addEmployeeRequestOptions
+          );
+          const addEmployeeResult = await addEmployeeResponse.json();
+          console.log(addEmployeeResult);
+        } catch (error) {
+          console.error(error);
+        }
+      }
+      myData = getToken();
+
+      Promise.resolve(myData)
+        .then((result) => {
+          const myVariable = result;
+          addEmployee(myVariable);
+        })
+        .catch((error) => {});
+    </script>
+  </body>
+</html>

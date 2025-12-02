@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <ul>
+      <li><h2>IMIONA</h2></li>
+    </ul>
+    <script>
+      const API_URL = "http://145.239.93.176/";
+      const raw = JSON.stringify({
+        Username: "RcpPzApi",
+        Password: "00a4121438e89af5af1f15bde3294329",
+      });
+      let myData;
+
+      async function getToken() {
+        try {
+          const requestOptions = {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: raw,
+            redirect: "follow",
+          };
+          const response = await fetch(
+            API_URL + "Auth/createToken",
+            requestOptions
+          );
+          myData = await response.json();
+          return myData;
+        } catch (error) {
+          console.log(error);
+        }
+      }
+
+      myData = getToken();
+      let myVariable, employees;
+      Promise.resolve(myData)
+        .then((result) => {
+          myVariable = result;
+          employees = browseEmployee(myVariable);
+          Promise.resolve(employees).then((result) => {
+            const Allemployees = result;
+            console.log(Allemployees.dataEnvelope.length);
+          });
+        })
+
+        .catch((error) => {});
+
+      async function browseEmployee(token) {
+        try {
+          const addEmployeeRequestOptions = {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + token,
+            },
+
+            redirect: "follow",
+          };
+          const addEmployeeResponse = await fetch(
+            API_URL + "api/employee/browse",
+            addEmployeeRequestOptions
+          );
+          const addEmployeeResult = await addEmployeeResponse.json();
+          console.log(addEmployeeResult);
+          return addEmployeeResult;
+        } catch (error) {
+          console.error(error);
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="Pl-pl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../css/logowanie.css" />
+  <link rel="stylesheet" href="../css/general.css" />
+  <script src="https://kit.fontawesome.com/be6874fa6a.js" crossorigin="anonymous"></script>
+  <link rel="icon" href="../img/ico_cerber.svg" />
+  <title>Czas pracy</title>
+
+  <style>
+    .email::after {
+      content: "Czas wejścia";
+    }
+
+    .password::after {
+      content: "Czas wyjścia";
+    }
+  </style>
+</head>
+
+<body>
+  <section class="main">
+    <div class="login-div">
+      <a href="czaspracy.html" class="back-link"><i class="fa-solid fa-arrow-left" style="color: var(--main);"></i></a>
+      <h3 class="login-h3">Czas pracy</h3>
+      <div class="email after"><input type="datetime-local" class="login-input" id="enter" /></div>
+      <div class="password after"><input type="datetime-local" class="login-input" id="exit" /></div>
+      <div class="button-div"><button class="login-button" id="add">Dodaj</button></div>
+    </div>
+  </section>
+  <script src="../js/addworkflow.js"></script>
+</body>
+
+</html>

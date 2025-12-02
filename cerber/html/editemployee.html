@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl-PL">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/logowanie.css" />
+    <link rel="stylesheet" href="../css/general.css" />
+    <link rel="icon" href="../img/ico_cerber.svg" />
+
+    <script src="https://kit.fontawesome.com/be6874fa6a.js" crossorigin="anonymous"></script>
+    <title>Cerber</title>
+
+</head>
+
+
+<body>
+    <section class="main">
+        <div class="login-div">
+            <a href="pracownicy.html" class="back-link"><i class="fa-solid fa-arrow-left"
+                    style="color: var(--main);"></i></a>
+            <h3 class="login-h3">Edytuj pracownika</h3>
+            <div class="firstName after"><input type="text" class="login-input" id="firstName"/></div>
+            <div class="lastName after"><input type="text" class="login-input" id="lastName"/></div>
+            <div class="employeeNumber after"><input type="text" class="login-input" id="employeeNumber"></div>
+            <div class="employmentDate after"><input type="datetime-local" class="login-input" id="employmentDate"/></div>
+            <div class="dismissalDate after"><input type="date" class="login-input" id="dismissalDate"/></div>
+            <div class="button-div"><button class="login-button" id="edit">Edytuj</button></div>
+        </div>
+    </section>
+
+ <script src="../js/editemployee.js"></script>   
+</body>
+
+</html>
